@@ -1,0 +1,144 @@
+<section id="contact" class="bg-black px-8 pt-16 pb-24">
+  <div class="max-w-7xl mx-auto">
+    <!-- Eyebrow -->
+    <div class="flex items-center gap-2.5 mb-3.5">
+      <span class="text-teal-400 font-mono text-sm font-bold">06.</span>
+      <span class="w-[34px] h-px bg-white/25"></span>
+      <span class="font-mono text-xs tracking-[2px] text-zinc-400">GET IN TOUCH</span>
+    </div>
+    <h2 class="text-4xl font-extrabold text-white mb-10">Let's Build Together</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <!-- Left: info + socials -->
+      <div
+        class="h-full flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-teal-400/60 transition-colors duration-300"
+      >
+        <h3 class="text-white text-xl font-bold mb-3">Open to opportunities</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed mb-7">
+          I'm actively seeking full stack and data science roles with international teams. Whether
+          you have a project in mind or a role to fill, I'd love to hear from you.
+        </p>
+
+        <div class="flex flex-col gap-3 mt-auto">
+          <a
+            *ngFor="let social of socials"
+            [href]="social.url"
+            [target]="social.icon === 'email' ? '_self' : '_blank'"
+            rel="noopener"
+            class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-zinc-200 text-sm font-medium no-underline hover:bg-white/[0.06] transition-colors"
+          >
+            <svg
+              *ngIf="social.icon === 'github'"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="currentColor"
+              class="text-teal-400"
+            >
+              <path
+                d="M12 .5C5.73.5.98 5.24.98 11.52c0 4.83 3.13 8.92 7.48 10.37.55.1.75-.24.75-.53
+                       0-.26-.01-1.13-.02-2.05-3.04.66-3.68-1.3-3.68-1.3-.5-1.26-1.22-1.6-1.22-1.6-.99-.68.08-.66.08-.66
+                       1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.48-2.43-.28-4.98-1.21-4.98-5.4
+                       0-1.19.42-2.17 1.12-2.93-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3 1.12a10.4 10.4 0 0 1 5.46 0
+                       c2.08-1.41 3-1.12 3-1.12.6 1.52.22 2.64.11 2.92.7.76 1.12 1.74 1.12 2.93
+                       0 4.2-2.56 5.11-5 5.39.39.34.74 1.02.74 2.05 0 1.48-.01 2.67-.01 3.03
+                       0 .29.2.64.76.53 4.35-1.45 7.47-5.54 7.47-10.37C23.02 5.24 18.27.5 12 .5z"
+              />
+            </svg>
+
+            <svg
+              *ngIf="social.icon === 'linkedin'"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="currentColor"
+              class="text-teal-400"
+            >
+              <path
+                d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05
+                       c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"
+              />
+            </svg>
+
+            <svg
+              *ngIf="social.icon === 'email'"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="text-teal-400"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m2 7 10 6 10-6" />
+            </svg>
+
+            {{ social.label }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div
+        class="h-full flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-teal-400/60 transition-colors duration-300"
+      >
+        <form
+          #contactForm="ngForm"
+          (ngSubmit)="onSubmit(contactForm)"
+          novalidate
+          class="h-full flex flex-col"
+        >
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required
+            minlength="2"
+            [(ngModel)]="model.name"
+            class="w-full mb-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-teal-400/60 transition-colors"
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            required
+            email
+            [(ngModel)]="model.email"
+            class="w-full mb-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-teal-400/60 transition-colors"
+          />
+
+          <textarea
+            name="message"
+            placeholder="Your Message"
+            required
+            minlength="10"
+            [(ngModel)]="model.message"
+            class="w-full mb-6 flex-1 min-h-[120px] rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm text-white placeholder-zinc-500 outline-none resize-none focus:border-teal-400/60 transition-colors"
+          ></textarea>
+
+          <button
+            type="submit"
+            [disabled]="isSubmitting"
+            class="w-full mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-teal-400 text-black text-sm font-semibold py-3.5 disabled:opacity-60 hover:-translate-y-0.5 transition-transform"
+          >
+            <svg
+              *ngIf="!isSubmitting"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+            {{ isSubmitting ? 'Sending...' : submitted ? 'Message Sent ✓' : 'Send Message' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

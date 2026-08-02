@@ -1,0 +1,60 @@
+<section id="skills" #skillsSection class="bg-black px-8 pt-16 pb-24">
+  <div class="max-w-7xl mx-auto">
+    <!-- Eyebrow -->
+    <div class="flex items-center gap-2.5 mb-3.5">
+      <span class="text-teal-400 font-mono text-sm font-bold">02.</span>
+      <span class="w-[34px] h-px bg-white/25"></span>
+      <span class="font-mono text-xs tracking-[2px] text-zinc-400">CATEGORICAL MASTERY</span>
+    </div>
+    <h2 class="text-4xl font-extrabold text-white mb-8">Skills Constellation</h2>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-3 mb-10">
+      <button
+        type="button"
+        *ngFor="let cat of categories"
+        (click)="selectCategory(cat.id)"
+        class="px-5 py-2 rounded-full text-sm font-semibold border border-white/10 text-zinc-400 bg-transparent transition-all duration-200 hover:text-zinc-200"
+        [ngClass]="{
+          'bg-teal-400 text-black border-teal-400 shadow-[0_0_16px_rgba(45,212,191,0.5)] hover:text-black':
+            cat.id === activeCategoryId && cat.color === 'teal',
+          'bg-purple-500 text-white border-purple-500 shadow-[0_0_16px_rgba(168,85,247,0.5)] hover:text-white':
+            cat.id === activeCategoryId && cat.color === 'purple',
+        }"
+      >
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <!-- Skills grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div
+        class="rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-5"
+        *ngFor="let skill of activeCategory.skills"
+      >
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-white text-sm font-semibold">{{ skill.name }}</span>
+          <span
+            class="text-xs font-mono"
+            [ngClass]="activeCategory.color === 'teal' ? 'text-teal-400' : 'text-purple-400'"
+          >
+            {{ skill.current }}%
+          </span>
+        </div>
+
+        <div class="relative h-px rounded-full bg-white/10">
+          <div
+            class="absolute inset-y-0 left-0 rounded-full"
+            [ngClass]="activeCategory.color === 'teal' ? 'bg-teal-400' : 'bg-purple-500'"
+            [style.width.%]="skill.current"
+          ></div>
+          <div
+            class="absolute top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full -ml-[3px]"
+            [ngClass]="activeCategory.color === 'teal' ? 'bg-teal-400' : 'bg-purple-500'"
+            [style.left.%]="skill.current"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

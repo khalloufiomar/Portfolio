@@ -1,0 +1,79 @@
+<section id="experience" class="bg-black px-8 pt-16 pb-24">
+  <div class="max-w-7xl mx-auto">
+    <!-- Eyebrow -->
+    <div class="flex items-center gap-2.5 mb-3.5">
+      <span class="text-teal-400 font-mono text-sm font-bold">04.</span>
+      <span class="w-[34px] h-px bg-white/25"></span>
+      <span class="font-mono text-xs tracking-[2px] text-zinc-400">CAREER TRAJECTORY</span>
+    </div>
+    <h2 class="text-4xl font-extrabold text-white mb-14">Experience Stream</h2>
+
+    <!-- Timeline -->
+    <div class="relative" #timelineWrapper>
+      <!-- ligne verticale grise (fond, fixe) -->
+      <div
+        class="hidden lg:block absolute left-1/2 -translate-x-1/2 top-2 bottom-2 w-px bg-white/15"
+      ></div>
+
+      <!-- ligne teal qui se remplit avec le scroll -->
+      <div
+        class="hidden lg:block absolute left-1/2 -translate-x-1/2 top-2 w-px bg-teal-400 shadow-[0_0_8px_#2dd4bf] transition-[height] duration-150 ease-out"
+        [style.height.px]="lineHeightPx"
+      ></div>
+
+      <div class="flex flex-col gap-14">
+        <div
+          class="relative grid grid-cols-1 lg:grid-cols-2 gap-8"
+          *ngFor="let exp of experiences; let i = index"
+        >
+          <!-- point sur la ligne (desktop) -->
+          <span
+            class="hidden lg:flex absolute left-1/2 -translate-x-1/2 top-2 z-10 w-3.5 h-3.5 rounded-full ring-4 ring-black transition-colors duration-300"
+            [ngClass]="
+              progress >= (i / experiences.length) * 100
+                ? 'bg-teal-400 shadow-[0_0_10px_#2dd4bf]'
+                : 'bg-zinc-600'
+            "
+          ></span>
+
+          <!-- card -->
+          <div [ngClass]="i % 2 === 0 ? 'lg:pr-14 lg:text-right' : 'lg:col-start-2 lg:pl-14'">
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.02] p-7 text-left hover:border-teal-400/60 transition-colors duration-300"
+            >
+              <div [ngClass]="i % 2 === 0 ? 'lg:text-right' : ''">
+                <span
+                  class="inline-block font-mono text-[11px] tracking-[1px] text-teal-400 bg-teal-400/10 border border-teal-400/20 rounded px-2.5 py-1 mb-4"
+                >
+                  {{ exp.badge }}
+                </span>
+              </div>
+
+              <div [ngClass]="i % 2 === 0 ? 'lg:text-right' : ''">
+                <h3 class="text-white text-lg font-bold mb-1">{{ exp.title }}</h3>
+                <p class="text-zinc-400 text-sm mb-1">{{ exp.subtitle }}</p>
+                <p class="font-mono text-xs text-zinc-500 mb-4">{{ exp.period }}</p>
+              </div>
+
+              <p
+                class="text-zinc-300 text-[15px] leading-relaxed mb-5"
+                [ngClass]="i % 2 === 0 ? 'lg:text-right' : ''"
+              >
+                {{ exp.description }}
+              </p>
+
+              <div class="flex flex-wrap gap-2" [ngClass]="i % 2 === 0 ? 'lg:justify-end' : ''">
+                <span
+                  *ngFor="let tag of exp.tags"
+                  class="bg-white/5 border border-white/10 text-zinc-300 text-[11px] font-mono px-3 py-1 rounded-full"
+                >
+                  {{ tag }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
