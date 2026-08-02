@@ -27,15 +27,14 @@ export class Experience {
   experiences: ExperienceItem[] = [
     {
       badge: 'INTERNSHIP',
-      title: 'Développeur Web — Clevory Training',
-      subtitle: 'Tunis, Tunisie',
+      title: 'Web Developer — Clevory Training',
+      subtitle: 'Tunis, Tunisia',
       period: '06/02/2025 — 27/05/2025',
       description:
-        "Conception complète du projet avec création du design UI/UX, développement des interfaces frontend avec Angular et intégration des API backend avec Odoo (Python). Travail en autonomie tout en collaborant avec l'équipe technique, avec réalisation de tests pour garantir la qualité et la performance de la plateforme.",
+        'Full project design including UI/UX creation, frontend development with Angular, and backend API integration with Odoo (Python). Worked independently while collaborating with the technical team, running tests to ensure the quality and performance of the platform.',
       tags: ['Angular', 'Odoo', 'Python', 'UI/UX'],
     },
   ];
-
   // % de progression (0 à 100) — utilisé pour activer les points
   progress = 0;
 
